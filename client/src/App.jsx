@@ -198,7 +198,7 @@ function App() {
       </header>
     <main className="auth-layout">
       <section className="welcome-section" aria-labelledby="welcome-title">
-        <p className="welcome-eyebrow"><span />A SPACE FOR DISCOVERY</p>
+        <p className="welcome-eyebrow"><span />CI/CD DEPLOYMENT TEST</p>
         <h2 id="welcome-title">Your next {' '}<br />discovery <br /><span>starts here</span></h2>
         <p className="welcome-description">University Lab Equipment Booking<br className="desktop-break" /> and Management System</p>
         <div className="welcome-note"><span className="note-line" /><p>Built for curious minds.<br /><strong>Connected for better work.</strong></p></div>
