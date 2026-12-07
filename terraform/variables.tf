@@ -7,7 +7,7 @@ variable "location" {
 }
 
 variable "vm_size" {
-  default = "Standard_B2s"
+  default = "Standard_B2ls_v2"
 }
 
 variable "ssh_public_key" {
