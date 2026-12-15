@@ -10,10 +10,7 @@ pipeline {
     }
 
     stages {
-set -eu
-set +x
-export DOCKER_HOST="$(docker context inspect "$(docker context show)" --format '{{.Endpoints.docker.Host}}')"
-export DOCKER_CONFIG="$(mktemp -d)"        stage('Checkout') {
+        stage('Checkout') {
             steps {
                 git branch: 'Nipuni',
                     url: 'https://github.com/Nipuni-Liyange/Lab_Tracker.git'
@@ -64,10 +61,8 @@ export DOCKER_CONFIG="$(mktemp -d)"        stage('Checkout') {
                     sh '''
                         set -eu
                         set +x
-                        export set -eu
-set +x
-export DOCKER_HOST="$(docker context inspect "$(docker context show)" --format '{{.Endpoints.docker.Host}}')"
-export DOCKER_CONFIG="$(mktemp -d)"DOCKER_CONFIG="$(mktemp -d)"
+                        export DOCKER_HOST="$(docker context inspect "$(docker context show)" --format '{{.Endpoints.docker.Host}}')"
+                        export DOCKER_CONFIG="$(mktemp -d)"
                         trap 'rm -rf "$DOCKER_CONFIG"' EXIT
                         printf '%s' "$DH_TOKEN" | docker login -u "$DH_USER" --password-stdin
                         docker tag "labtracker-ci-server:$BUILD_NUMBER" "nipuniliyanage/labtracker-server:ci-$BUILD_NUMBER"
