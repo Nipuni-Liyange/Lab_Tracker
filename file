@@ -1,0 +1,29 @@
+[1mdiff --git a/Jenkinsfile b/Jenkinsfile[m
+[1mindex b75589f..a0a7b41 100644[m
+[1m--- a/Jenkinsfile[m
+[1m+++ b/Jenkinsfile[m
+[36m@@ -10,10 +10,7 @@[m [mpipeline {[m
+     }[m
+ [m
+     stages {[m
+[31m-set -eu[m
+[31m-set +x[m
+[31m-export DOCKER_HOST="$(docker context inspect "$(docker context show)" --format '{{.Endpoints.docker.Host}}')"[m
+[31m-export DOCKER_CONFIG="$(mktemp -d)"        stage('Checkout') {[m
+[32m+[m[32m        stage('Checkout') {[m
+             steps {[m
+                 git branch: 'Nipuni',[m
+                     url: 'https://github.com/Nipuni-Liyange/Lab_Tracker.git'[m
+[36m@@ -64,10 +61,8 @@[m [mexport DOCKER_CONFIG="$(mktemp -d)"        stage('Checkout') {[m
+                     sh '''[m
+                         set -eu[m
+                         set +x[m
+[31m-                        export set -eu[m
+[31m-set +x[m
+[31m-export DOCKER_HOST="$(docker context inspect "$(docker context show)" --format '{{.Endpoints.docker.Host}}')"[m
+[31m-export DOCKER_CONFIG="$(mktemp -d)"DOCKER_CONFIG="$(mktemp -d)"[m
+[32m+[m[32m                        export DOCKER_HOST="$(docker context inspect "$(docker context show)" --format '{{.Endpoints.docker.Host}}')"[m
+[32m+[m[32m                        export DOCKER_CONFIG="$(mktemp -d)"[m
+                         trap 'rm -rf "$DOCKER_CONFIG"' EXIT[m
+                         printf '%s' "$DH_TOKEN" | docker login -u "$DH_USER" --password-stdin[m
+                         docker tag "labtracker-ci-server:$BUILD_NUMBER" "nipuniliyanage/labtracker-server:ci-$BUILD_NUMBER"[m
