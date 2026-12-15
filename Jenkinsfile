@@ -10,7 +10,10 @@ pipeline {
     }
 
     stages {
-        stage('Checkout') {
+set -eu
+set +x
+export DOCKER_HOST="$(docker context inspect "$(docker context show)" --format '{{.Endpoints.docker.Host}}')"
+export DOCKER_CONFIG="$(mktemp -d)"        stage('Checkout') {
             steps {
                 git branch: 'Nipuni',
                     url: 'https://github.com/Nipuni-Liyange/Lab_Tracker.git'
