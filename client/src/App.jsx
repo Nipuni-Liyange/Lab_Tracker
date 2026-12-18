@@ -192,7 +192,7 @@ function App() {
       <header className="site-header">
         <div className="brand-lockup">
           <span className="brand-mark"><Icon name="flask" /></span>
-          <h1 className="brand-title">Lab22 <span>Track</span></h1>
+          <h1 className="brand-title">Lab <span>Track</span></h1>
         </div>
         <span className="header-caption"><span />UNIVERSITY LAB PORTAL</span>
       </header>
